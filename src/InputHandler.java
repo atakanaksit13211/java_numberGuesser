@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 /*
-Originally intended to solve concurrency problems, but it was not possible.
+Originally intended to solve concurrency problems, i can't tell if this makes a difference
  */
 public class InputHandler {
     Scanner scan;
