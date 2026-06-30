@@ -38,14 +38,8 @@ public class GameThread extends Thread {
 
                 //System.out.print("\u001B[A");
                 System.out.printf("\r Remaining Time: %.1fs. Guess a number:", remainingTime);
-
-                    //printedPrompt = true;
                 }
 
-                //System.out.print("#");
-                //if(!nextLineThread.isAlive()){
-                //    nextLineThread.start();
-                //}
                 if (!(System.in.available() == 0 )){
                     //System.out.print("*");
                     String tmp = scan.nextLine();
