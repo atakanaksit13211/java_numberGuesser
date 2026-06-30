@@ -5,16 +5,14 @@ import java.util.concurrent.CountDownLatch;
 
 
 public class GameThread extends Thread {
-    boolean uhhh;
-
-    boolean[] result;
+    int[] result;
     GameOptions gameOptions;
     int random_number;
     final InputHandler scan;
     CountDownLatch latch;
     float remainingTime;
 
-    public GameThread(GameOptions gameOptions, InputHandler scan, boolean[] result, CountDownLatch latch) {
+    public GameThread(GameOptions gameOptions, InputHandler scan, int[] result, CountDownLatch latch) {
         this.result = result;
         this.scan = scan;
         this.gameOptions = gameOptions;
@@ -29,6 +27,7 @@ public class GameThread extends Thread {
         Random random = new Random();
         int range = gameOptions.upperBound - gameOptions.lowerBound;
         random_number = gameOptions.lowerBound + random.nextInt(range);
+        result[1] = random_number;
         boolean printedPrompt = false;
         int userGuess = 0;
 
@@ -57,14 +56,14 @@ public class GameThread extends Thread {
 
 
                     if (userGuess != random_number) {
-                        String upOrDown = "try going " + (userGuess>random_number?"lower":"higher");
+                        String upOrDown = "Too " + (userGuess>random_number?"high! ":"low! ") +"try going " + (userGuess>random_number?"lower":"higher");
                         String closeness_indicator = " You were off by " + Math.abs(userGuess - random_number) + ".";
-                        String cheat_string = " btw, the number is " + random_number + "... You dirty cheater :P";
+                        String cheat_string = " CHEATS ARE ON! the number is " + random_number + "...";
                         System.out.printf("\n\nYou said %s. %s. %s%s\n\n",
                                 userGuess, upOrDown, gameOptions.enableCloseness ? closeness_indicator : "", gameOptions.enableCheats ? cheat_string : "");
                         //printedPrompt = false;
                     } else {
-                        result[0] = true;
+                        result[0] = 1;
                         break;
                     }
 
@@ -75,7 +74,7 @@ public class GameThread extends Thread {
                 remainingTime -= 0.1F;
             }
         } catch (InterruptedException e) {
-            System.out.println("\n\nTIME RAN OUT!");
+            System.out.printf("\n\nTIME RAN OUT! The correct value was %d.\n", random_number);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

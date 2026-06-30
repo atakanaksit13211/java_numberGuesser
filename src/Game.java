@@ -59,8 +59,8 @@ public class Game {
         System.out.println(exitDisplay);
     }
 
-    public boolean start(InputHandler scan) throws InterruptedException {
-        boolean[] result = {false};
+    public int[] start(InputHandler scan) throws InterruptedException {
+        int[] result = {0,1337};
         CountDownLatch latch = new CountDownLatch(1);
 
         GameThread gameThread = new GameThread(gameOptions, scan, result, latch);
@@ -68,11 +68,10 @@ public class Game {
         /* schedule new timer so we can interrupt the main loop of the game */
         new Timer().schedule(new GameTimer(gameThread), (gameOptions.gameDurationSeconds * 1000L) );
 
-
         gameThread.start();
         latch.await();
 
-        return result[0];
+        return result;
 
     }
 }

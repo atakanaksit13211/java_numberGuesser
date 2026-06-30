@@ -10,7 +10,7 @@ public class GameOptions {
         lowerBound = 0;
         upperBound = 100;
         enableCloseness = true;
-        enableCheats = true;
+        enableCheats = false;
     }
 
     public GameOptions(int gameDurationSeconds, int lowerBound, int upperBound, boolean enableCloseness, boolean enableCheats) {
